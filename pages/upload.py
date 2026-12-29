@@ -71,13 +71,10 @@ upload = st.file_uploader(
 
 # Tudo abaixo só acontece SE o usuário tiver enviado algum arquivo
 if upload is not None:
-    # Usa a sua função personalizada para transformar o arquivo em uma tabela (df)
-    df = carregar_arquivo(upload)
-
-    if upload is not None:
     df = carregar_arquivo(upload)
     st.session_state["df_upload"] = df
     st.session_state["nome_arquivo_upload"] = upload.name
+
 
     # Mostra uma caixa verde avisando quantas linhas (len(df)) e colunas a planilha tem
     st.success(f"Arquivo carregado com sucesso! **{len(df):,} linhas** e **{len(df.columns)} colunas**.")
