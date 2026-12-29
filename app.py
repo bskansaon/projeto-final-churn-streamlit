@@ -8,7 +8,7 @@ pg = st.navigation(
         st.Page('./pages/dashboard_dinamico.py', title='Dashboard Dinâmico'),
         st.Page( './pages/upload.py', title = 'Análise do seu material'),
         st.Page('./pages/baixar_arquivo.py', title='Download de Arquivo'),
-        st.Page('./pages/otimizacao_site.py', title='Otimização')
+        st.Page('./pages/relatorio_analise.py', title='Análise do Relatório')
     ]
 
 )
