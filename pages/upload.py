@@ -94,7 +94,7 @@ if upload is not None:
 
     if tabela == "Estática":
         # Define que cada página da tabela vai mostrar no máximo 100 linhas (evita travar!)
-        linhas_por_pagina = 100
+        linhas_por_pagina = 10
         total_linhas = len(df)
 
         # Calcula quantas páginas existem no total (para 7.043 linhas, dá 71 páginas)
