@@ -35,19 +35,34 @@ if nome_usuario:
 
 st.divider()
 
-# ----- Carregamento rápido dos dados (para números reais no relatório) -----------
-caminho_csv = Path(__file__).resolve().parent / "telco.csv"
-try:
+# ----- Carregamento dos dados (usa o upload se existir; senão usa o telco.csv) -----------
+if "df_upload" in st.session_state and st.session_state["df_upload"] is not None:
+    df = st.session_state["df_upload"]
+    fonte_dados = f"arquivo enviado ({st.session_state.get('nome_arquivo_upload', 'upload')})"
+else:
+    caminho_csv = Path(__file__).resolve().parent / "telco.csv"
     df = pd.read_csv(caminho_csv)
-    total_clientes = len(df)
-    if "Churn Label" in df.columns:
-        churn_sim = (df["Churn Label"].astype(str).str.strip().str.lower().isin(["yes", "sim"])).sum()
-        taxa_churn = (churn_sim / total_clientes) * 100
-        resumo_numeros = f"- Total de clientes analisados: {total_clientes}\n- Clientes que cancelaram (Churn): {churn_sim} ({taxa_churn:.2f}%)\n- Clientes que permaneceram ativos: {total_clientes - churn_sim} ({100 - taxa_churn:.2f}%)"
-    else:
-        resumo_numeros = f"- Total de registros analisados: {total_clientes}"
-except Exception:
-    resumo_numeros = "- Análise baseada no conjunto de dados telco.csv."
+    fonte_dados = "base padrão telco.csv"
+
+st.info(f"Relatório gerado com base em: **{fonte_dados}** ({len(df):,} linhas e {len(df.columns)} colunas).")
+
+total_clientes = len(df)
+if "Churn Label" in df.columns:
+    churn_sim = (df["Churn Label"].astype(str).str.strip().str.lower().isin(["yes", "sim"])).sum()
+    taxa_churn = (churn_sim / total_clientes) * 100
+    resumo_numeros = (
+        f"- Fonte dos dados: {fonte_dados}\n"
+        f"- Total de clientes analisados: {total_clientes}\n"
+        f"- Clientes que cancelaram (Churn): {churn_sim} ({taxa_churn:.2f}%)\n"
+        f"- Clientes que permaneceram ativos: {total_clientes - churn_sim} ({100 - taxa_churn:.2f}%)"
+    )
+else:
+    resumo_numeros = (
+        f"- Fonte dos dados: {fonte_dados}\n"
+        f"- Total de registros analisados: {total_clientes}\n"
+        f"- Total de colunas: {len(df.columns)}\n"
+        f"- Colunas numéricas: {len(df.select_dtypes(include='number').columns)}"
+    )
 
 # ----- Texto do Relatório (o MESMO que aparece na tela e no .txt) -----------
 relatorio_texto = f"""RELATÓRIO DE ANÁLISE DE CHURN (CANCELAMENTO DE CLIENTES)
